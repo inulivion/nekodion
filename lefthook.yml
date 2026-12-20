@@ -1,0 +1,13 @@
+pre-commit:
+  parallel: true
+  jobs:
+    - name: whisker-format
+      root: whisker/
+      glob: "*.{ts,tsx,js,jsx,css}"
+      run: pnpm prettier --write {staged_files}
+      stage_fixed: true
+    - name: prowl-format
+      root: prowl/
+      glob: "*.{ts,tsx,js,json}"
+      run: pnpm prettier --write {staged_files}
+      stage_fixed: true

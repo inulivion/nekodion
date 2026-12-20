@@ -7,11 +7,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint",
-    "prepare": "cd .. && husky whisker/.husky"
-  },
-  "lint-staged": {
-    "*.{ts,tsx,js,jsx,css}": "prettier --write"
+    "lint": "eslint"
   },
   "dependencies": {
     "@auth0/nextjs-auth0": "^4.15.0",
@@ -35,8 +31,6 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.2.4",
-    "husky": "^9.1.7",
-    "lint-staged": "^17.0.7",
     "prettier": "^3.8.1",
     "prettier-plugin-tailwindcss": "^0.7.2",
     "tailwindcss": "^4",
