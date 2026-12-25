@@ -3,13 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
+    "dev": "vite dev --port 3000",
+    "build": "vite build",
+    "preview": "vite preview",
     "lint": "eslint",
-    "dev:vinext": "vite dev --port 3000",
-    "build:vinext": "vite build",
-    "start:vinext": "vite preview",
     "deploy:vinext": "vinext-cloudflare deploy"
   },
   "dependencies": {

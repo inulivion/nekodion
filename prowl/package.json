@@ -10,7 +10,8 @@
   },
   "dependencies": {
     "drizzle-orm": "^0.45.4",
-    "hono": "^5.0.0"
+    "hono": "^5.0.0",
+    "jose": "^6.3.1"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^2.0.0-rc.10",

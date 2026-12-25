@@ -12,6 +12,8 @@ export default defineConfig({
         id: "00000000-0000-4000-8000-000000000000",
         name: "nekodion-local",
       }),
+      AUTH0_DOMAIN: bindings.text("chihuahuawashawasha.jp.auth0.com"),
+      AUTH0_AUDIENCE: bindings.text("https://api.nekodion.com"),
     },
   },
 });

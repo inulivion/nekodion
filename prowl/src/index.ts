@@ -1,16 +1,27 @@
-import { drizzle } from "drizzle-orm/d1";
 import { Hono } from "hono";
-import { users } from "./db/schema.ts";
+import { HTTPException } from "hono/http-exception";
+import type { AppEnv } from "./env";
+import { currentUser, verifyToken } from "./middleware/auth";
+import { dbMiddleware } from "./middleware/db";
+import { auth } from "./routes/auth";
 
-const app = new Hono<{ Bindings: Env }>();
+const app = new Hono<AppEnv>().basePath("/api");
 
-app.get("/", (c) => {
-  return c.text("Hello Hono!");
+app.use(verifyToken, dbMiddleware, currentUser);
+
+const routes = app.route("/auth", auth);
+
+app.onError((err, c) => {
+  if (err instanceof HTTPException) {
+    if (err.status >= 500)
+      console.error(`[${err.status}] ${c.req.method} ${c.req.path}`, err);
+    return c.json({ message: err.message }, err.status);
+  }
+  console.error(`[500] ${c.req.method} ${c.req.path}`, err);
+  return c.json({ message: "Internal Server Error" }, 500);
 });
 
-app.get("/users", async (c) => {
-  const db = drizzle(c.env.DB);
-  return c.json(await db.select().from(users));
-});
+app.notFound((c) => c.json({ message: "Not Found" }, 404));
 
+export type AppType = typeof routes;
 export default app;
