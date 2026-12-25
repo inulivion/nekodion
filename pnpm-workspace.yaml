@@ -1,0 +1,8 @@
+packages:
+  - prowl
+  - whisker
+
+allowBuilds:
+  esbuild: true
+  sharp: false
+  workerd: true

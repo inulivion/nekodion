@@ -3,7 +3,6 @@ import { defineConfig } from "vite";
 
 export default defineConfig({
   plugins: [cloudflare()],
-  build: {
-    minify: true,
-  },
+  server: { port: 8080, strictPort: true },
+  build: { minify: true },
 });
