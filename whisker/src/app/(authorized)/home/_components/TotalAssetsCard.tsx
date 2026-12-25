@@ -65,6 +65,7 @@ export const TotalAssetsCard = ({
           width={100}
           height={100}
           priority
+          unoptimized
         />
       </div>
 

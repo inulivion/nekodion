@@ -1,8 +1,9 @@
-import { isRedirectError } from "next/dist/client/components/redirect-error";
+import { env } from "cloudflare:workers";
+import { unstable_rethrow } from "next/navigation";
 import { CREATED, NO_CONTENT } from "./const";
 import { auth0 } from "@/lib/auth0";
 
-const BASE_URL = process.env.NEXT_PUBLIC_API_URL;
+const BASE_URL = env.API_URL;
 
 export const fetcher = {
   async get(path: string, body = {}, accessToken?: string) {
@@ -74,15 +75,8 @@ export const fetcher = {
 
         return { response };
       } catch (error) {
-        if (isRedirectError(error)) {
-          throw error; // リダイレクトを実行
-        }
-        if (
-          error instanceof Error &&
-          (error as { digest?: string }).digest === "DYNAMIC_SERVER_USAGE"
-        ) {
-          throw error; // Next.jsの動的レンダリング検出を伝播させる
-        }
+        // redirect() や動的レンダリング検出など、フレームワーク内部のエラーは握りつぶさず再送出する
+        unstable_rethrow(error);
         return { error };
       } finally {
         if (timer) {
@@ -104,7 +98,9 @@ export const fetcher = {
     }
 
     const contentType = response?.headers.get("Content-Type") ?? "";
-    const body = contentType.includes("application/json")
+    // Workers の型定義では Response.json() が unknown を返すため、従来どおり any として扱う（RPC 移行で型付けする）
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const body: any = contentType.includes("application/json")
       ? await response?.json()
       : await response?.text();
 
